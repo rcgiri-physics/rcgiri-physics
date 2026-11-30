@@ -7,16 +7,17 @@ I model non-linear and chaotic systems with my own integrators, and I check ever
 
 **Research interests:** Hamiltonian and dissipative chaos, symplectic integration, verification of scientific software.
 
-| Status · Oct 2026 | |
+| Status · Nov 2026 | |
 | :--- | :--- |
 | Physics projects | 5 completed (MSc dissertation: driven LCR circuits, Fortran 90, 2023) |
-| Research software | [physverify](https://github.com/rcgiri-physics/physverify) v0.6.0 (PyPI, DOI) |
-| Next | Computational linear algebra, from Nov 2026 |
+| Research software | [physverify](https://github.com/rcgiri-physics/physverify) v0.10.0 (PyPI, DOI) |
+| Data | [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog) v0.1.0 (Zenodo DOI) |
+| Next | 1D lattice normal modes (started in Nov, not finished) |
 | Hardware | 8 GB laptop, CPU-only |
 
 ---
 
-## Main work: physverify
+## Main work: physverify and the Runge–Kutta catalogue
 
 **[physverify](https://github.com/rcgiri-physics/physverify)** checks that a simulation solves the equations it claims, at the order of accuracy it claims, not just that it runs.
 [PyPI](https://pypi.org/project/physverify/) · [Docs](https://rcgiri-physics.github.io/physverify/) · [doi:10.5281/zenodo.23534512](https://doi.org/10.5281/zenodo.23534512) · GitHub Action
@@ -25,6 +26,13 @@ I model non-linear and chaotic systems with my own integrators, and I check ever
 - Flagged 35 of 37 seeded bugs, with no false alarms (bugs and checks written by the same person, so this shows it works as designed).
 - Applied to public physics repositories: 74 defects reported to their authors ([which method found each](https://github.com/rcgiri-physics/physverify/blob/main/results/corpus/FINDINGS_BY_METHOD.md)).
 - Limits are stated plainly: works best for ODEs, and a PASS means "these checks found nothing", not "proven correct".
+
+**[runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog)** (v0.1.0, Nov 2026): Runge–Kutta Butcher tableaux with original sources, order checks and errata.
+[doi:10.5281/zenodo.24412889](https://doi.org/10.5281/zenodo.24412889)
+
+- 826 tableaux read from 34 open-source libraries at pinned versions, each checked against the order conditions with physverify; 40 methods compared with their first published source.
+- Errors found in libraries are listed in [ERRATA.md](https://github.com/rcgiri-physics/runge-kutta-catalog/blob/main/ERRATA.md); tables with defects not yet confirmed by maintainers are held back.
+- The libraries were chosen by availability, so the counts are not an error rate for numerical software.
 
 ## Experiments
 
@@ -59,7 +67,9 @@ For Lorenz and the double pendulum, CI checks the equations of motion with physv
 | May | Double pendulum; Lorenz attractor | Done |
 | Jun–Sep | [MCQplex](https://mcqplex.com) (NEB exam prep), school routine planner, [llm-free-cascade](https://github.com/rcgiri-physics/llm-free-cascade), [pdf-render-pool](https://github.com/rcgiri-physics/pdf-render-pool), [mongo-job-lock](https://github.com/rcgiri-physics/mongo-job-lock) | Live / released |
 | Oct | [physverify](https://github.com/rcgiri-physics/physverify) 0.1 → 0.6.0: verification tool for simulations | Released |
-| **Nov →** | **Computational linear algebra:** eigenvalue problems, Lanczos, normal modes | **Next** |
+| Nov | [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog) v0.1.0: 826 Butcher tableaux with sources and order checks | Released |
+| Nov | 1D lattice normal modes (computational linear algebra) | Not finished |
+| **Dec →** | **Finish the 1D lattice:** eigenvalue problems, normal modes, then Lanczos | **Next** |
 
 **Toward PhD-level work:** compiled acceleration (Numba, C++) → PDEs and lattice systems → multi-core parameter sweeps.
 
