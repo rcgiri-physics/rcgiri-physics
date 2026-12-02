@@ -7,12 +7,11 @@ I model non-linear and chaotic systems with my own integrators, and I check ever
 
 **Research interests:** Hamiltonian and dissipative chaos, symplectic integration, verification of scientific software.
 
-| Status · Nov 2026 | |
+| Status · Dec 2026 | |
 | :--- | :--- |
 | Physics projects | 5 completed (MSc dissertation: driven LCR circuits, Fortran 90, 2023) |
 | Research software | [physverify](https://github.com/rcgiri-physics/physverify) v0.10.0 (PyPI, DOI) |
 | Data | [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog) v0.1.0 (Zenodo DOI) |
-| Next | 1D lattice normal modes (started in Nov, not finished) |
 | Hardware | 8 GB laptop, CPU-only |
 
 ---
@@ -68,8 +67,7 @@ For Lorenz and the double pendulum, CI checks the equations of motion with physv
 | Jun–Sep | [MCQplex](https://mcqplex.com) (NEB exam prep), school routine planner, [llm-free-cascade](https://github.com/rcgiri-physics/llm-free-cascade), [pdf-render-pool](https://github.com/rcgiri-physics/pdf-render-pool), [mongo-job-lock](https://github.com/rcgiri-physics/mongo-job-lock) | Live / released |
 | Oct | [physverify](https://github.com/rcgiri-physics/physverify) 0.1 → 0.6.0: verification tool for simulations | Released |
 | Nov | [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog) v0.1.0: 826 Butcher tableaux with sources and order checks | Released |
-| Nov | 1D lattice normal modes (computational linear algebra) | Not finished |
-| **Dec →** | **Finish the 1D lattice:** eigenvalue problems, normal modes, then Lanczos | **Next** |
+| **Dec →** | **LCR dissertation paper:** revise and submit | **Next** |
 
 **Toward PhD-level work:** compiled acceleration (Numba, C++) → PDEs and lattice systems → multi-core parameter sweeps.
 
