@@ -1,18 +1,17 @@
 # Ram Chandra Giri
 
-**MSc Physics · Physics educator · Preparing for a PhD in Computational Physics & Nonlinear Dynamics** · Nepal
+**MSc Physics · Physics educator · Aiming for a PhD in Computational Physics** · Nepal
 [Website](https://rcgiri-physics.github.io/) · [rcgiri.physics@gmail.com](mailto:rcgiri.physics@gmail.com) · [ORCID 0009-0008-7149-7938](https://orcid.org/0009-0008-7149-7938)
 
 I model non-linear and chaotic systems with my own integrators, and I check every result against a conservation law or an independent reference. Each repository is written up like a lab entry: the system, the method, and the check used to trust it.
 
-**Research interests:** Hamiltonian and dissipative chaos, symplectic integration, verification of scientific software.
+**Research interests:** numerical methods for ODEs and PDEs, verification of scientific software.
 
-| Status · Dec 2026 | |
+| Status · Nov 2026 | |
 | :--- | :--- |
 | Physics projects | 5 completed (MSc dissertation: driven LCR circuits, Fortran 90, 2023) |
 | Research software | [physverify](https://github.com/rcgiri-physics/physverify) v0.10.0 (PyPI, DOI) |
 | Data | [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog) v0.1.0 (Zenodo DOI) |
-| Hardware | 8 GB laptop, CPU-only |
 
 ---
 
@@ -65,11 +64,8 @@ For Lorenz and the double pendulum, CI checks the equations of motion with physv
 | Apr | LCR modernisation; chaotic 3-body dynamics | Done |
 | May | Double pendulum; Lorenz attractor | Done |
 | Jun–Sep | [MCQplex](https://mcqplex.com) (NEB exam prep), school routine planner, [llm-free-cascade](https://github.com/rcgiri-physics/llm-free-cascade), [pdf-render-pool](https://github.com/rcgiri-physics/pdf-render-pool), [mongo-job-lock](https://github.com/rcgiri-physics/mongo-job-lock) | Live / released |
-| Oct | [physverify](https://github.com/rcgiri-physics/physverify) 0.1 → 0.6.0: verification tool for simulations | Released |
+| Oct | [physverify](https://github.com/rcgiri-physics/physverify): verification tool for simulations | Released |
 | Nov | [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog) v0.1.0: 826 Butcher tableaux with sources and order checks | Released |
-| **Dec →** | **LCR dissertation paper:** revise and submit | **Next** |
-
-**Toward PhD-level work:** compiled acceleration (Numba, C++) → PDEs and lattice systems → multi-core parameter sweeps.
 
 ## Applied work and open source
 
