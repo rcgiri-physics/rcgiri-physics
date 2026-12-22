@@ -26,7 +26,7 @@ Checks that a simulation solves the equations it claims, at the order of accurac
 
 [![Release](https://img.shields.io/github/v/release/rcgiri-physics/runge-kutta-catalog)](https://github.com/rcgiri-physics/runge-kutta-catalog/releases) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24412889.svg)](https://doi.org/10.5281/zenodo.24412889) [![verify](https://github.com/rcgiri-physics/runge-kutta-catalog/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/rcgiri-physics/runge-kutta-catalog/actions/workflows/verify.yml)
 
-Over 800 Runge–Kutta Butcher tableaux from 34 open-source libraries, each checked against the order conditions, with the most used methods compared with their first published source.
+Over 800 Runge–Kutta Butcher tableaux from 34 open-source libraries, each checked against the order conditions, and 40 or more methods compared with their first published source.
 
 - Errors found are listed in [ERRATA.md](https://github.com/rcgiri-physics/runge-kutta-catalog/blob/main/ERRATA.md); tables with defects not yet confirmed by maintainers are held back.
 - The libraries were chosen by availability, so the counts are not an error rate for numerical software.
