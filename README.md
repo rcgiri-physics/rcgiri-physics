@@ -7,69 +7,57 @@ I model non-linear and chaotic systems with my own integrators, and I check ever
 
 **Research interests:** numerical methods for ODEs and PDEs, verification of scientific software.
 
-| Status · Nov 2026 | |
-| :--- | :--- |
-| Physics projects | 5 completed (MSc dissertation: driven LCR circuits, Fortran 90, 2023) |
-| Research software | [physverify](https://github.com/rcgiri-physics/physverify) v0.10.0 (PyPI, DOI) |
-| Data | [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog) v0.1.0 (Zenodo DOI) |
-
 ---
 
-## Main work: physverify and the Runge–Kutta catalogue
+## Research software and data
 
-**[physverify](https://github.com/rcgiri-physics/physverify)** checks that a simulation solves the equations it claims, at the order of accuracy it claims, not just that it runs.
-[PyPI](https://pypi.org/project/physverify/) · [Docs](https://rcgiri-physics.github.io/physverify/) · [doi:10.5281/zenodo.23534512](https://doi.org/10.5281/zenodo.23534512) · GitHub Action
+### [physverify](https://github.com/rcgiri-physics/physverify)
 
-- Convergence-order, conservation and manufactured-solution checks for ODE and 1D PDE solvers; static `scan` of Runge-Kutta tables, grid spacings and physical constants. Needs only NumPy.
+[![PyPI](https://img.shields.io/pypi/v/physverify)](https://pypi.org/project/physverify/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23534512.svg)](https://doi.org/10.5281/zenodo.23534512) [![Docs](https://img.shields.io/badge/docs-site-blue)](https://rcgiri-physics.github.io/physverify/)
+
+Checks that a simulation solves the equations it claims, at the order of accuracy it claims, not just that it runs.
+
+- Convergence order, conservation, manufactured solutions and Runge–Kutta coefficients. Runs from Python, the command line, pytest or GitHub Actions; needs only NumPy.
 - Flagged 35 of 37 seeded bugs, with no false alarms (bugs and checks written by the same person, so this shows it works as designed).
-- Applied to public physics repositories: 74 defects reported to their authors ([which method found each](https://github.com/rcgiri-physics/physverify/blob/main/results/corpus/FINDINGS_BY_METHOD.md)).
-- Limits are stated plainly: works best for ODEs, and a PASS means "these checks found nothing", not "proven correct".
+- Used while testing public physics repositories: 74 defects reported to their authors in the first eight batches (to Oct 2026). physverify’s own checks found 14; the rest came from running or reading the code, or from references written for each repository ([breakdown](https://github.com/rcgiri-physics/physverify/blob/main/results/corpus/FINDINGS_BY_METHOD.md)).
+- Works best for ODEs. A PASS means "these checks found nothing", not "proven correct".
 
-**[runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog)** (v0.1.0, Nov 2026): Runge–Kutta Butcher tableaux with original sources, order checks and errata.
-[doi:10.5281/zenodo.24412889](https://doi.org/10.5281/zenodo.24412889)
+### [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog)
 
-- 826 tableaux read from 34 open-source libraries at pinned versions, each checked against the order conditions with physverify; 40 methods compared with their first published source.
-- Errors found in libraries are listed in [ERRATA.md](https://github.com/rcgiri-physics/runge-kutta-catalog/blob/main/ERRATA.md); tables with defects not yet confirmed by maintainers are held back.
+[![Release](https://img.shields.io/github/v/release/rcgiri-physics/runge-kutta-catalog)](https://github.com/rcgiri-physics/runge-kutta-catalog/releases) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24412889.svg)](https://doi.org/10.5281/zenodo.24412889) [![verify](https://github.com/rcgiri-physics/runge-kutta-catalog/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/rcgiri-physics/runge-kutta-catalog/actions/workflows/verify.yml)
+
+Over 800 Runge–Kutta Butcher tableaux from 34 open-source libraries, each checked against the order conditions, with the most used methods compared with their first published source.
+
+- Errors found are listed in [ERRATA.md](https://github.com/rcgiri-physics/runge-kutta-catalog/blob/main/ERRATA.md); tables with defects not yet confirmed by maintainers are held back.
 - The libraries were chosen by availability, so the counts are not an error rate for numerical software.
 
 ## Experiments
 
-| Project | Method | Check used to trust it |
-| :--- | :--- | :--- |
-| [3-Body Laboratory](https://github.com/rcgiri-physics/three-body-simulation) | Symplectic Velocity-Verlet; Sun-Earth-Jupiter over 12 years | Relative energy error ~10⁻⁹; ejection threshold δ ≈ 0.5 |
-| [Lorenz Attractor](https://github.com/rcgiri-physics/lorenz-attractor-simulation) | Adaptive RK4; bifurcation sweep over ρ | λ_max > 0 from twin trajectories at δ ~ 10⁻⁸ |
-| [Double Pendulum](https://github.com/rcgiri-physics/double-pendulum-simulation) | Euler-Lagrange in (θ₁, θ₂) | Poincaré sections: invariant tori breaking into chaos |
-| [Driven LCR Circuit](https://github.com/rcgiri-physics/LCR-Circuit-Modernization) | 2023 Fortran 90 dissertation rebuilt in vectorised Python | Residual vs SciPy < 10⁻⁷; matches legacy Fortran output |
-| [Projectile Simulation](https://github.com/rcgiri-physics/projectile-simulation) | Vacuum to linear + quadratic drag; fixed vs adaptive steps | Spatial residual maps |
+Every push to these repositories runs physverify in GitHub Actions; the badges show the latest result.
 
-### physverify in CI on my own projects
-
-Every push to these five repos runs physverify in GitHub Actions. Latest results on `main`: **40 of 40 checks pass.**
-
-| Project | What CI checks | Result |
-| :--- | :--- | :--- |
-| 3-Body | Velocity-Verlet order; momentum, angular momentum, time reversal; README energy claim | Order 2.00; conserved to ~10⁻¹⁵; \|ΔE/E₀\| = 6.4×10⁻⁹ · 9/9 |
-| Lorenz | Equations at RK4 order; phase-space contraction −(σ+1+β); Jacobian; Lyapunov sum = trace | Order 3.97–4.28; all match · 8/8 |
-| Double Pendulum | Equations at RK4 order; README energy-drift benchmark | Order 3.78–4.73; drift 7.8×10⁻¹² over 30 s · 7/7 |
-| Projectile | Euler and RK4 vs exact solutions (vacuum, linear drag) and quadratic drag | Euler 1.00, RK4 3.97–4.04 · 9/9 |
-| LCR Circuit | RK4 vs exact solution at R = 10, 40, 100 Ω; README SciPy claim | Order 4.00–4.25; 9.9×10⁻⁸ vs exact · 7/7 |
+| Project | Method | Check used to trust it | CI |
+| :--- | :--- | :--- | :--- |
+| [3-Body Laboratory](https://github.com/rcgiri-physics/three-body-simulation) | Symplectic Velocity-Verlet; Sun-Earth-Jupiter over 12 years | Order 2.00; momentum and angular momentum conserved to ~10⁻¹⁵; relative energy error 6.4×10⁻⁹; ejection threshold δ ≈ 0.5 | [![physverify](https://github.com/rcgiri-physics/three-body-simulation/actions/workflows/physverify.yml/badge.svg?branch=main)](https://github.com/rcgiri-physics/three-body-simulation/actions/workflows/physverify.yml) |
+| [Lorenz Attractor](https://github.com/rcgiri-physics/lorenz-attractor-simulation) | Adaptive RK4; bifurcation sweep over ρ | Phase-space contraction −(σ+1+β); Lyapunov sum = trace; λ_max > 0 from twin trajectories | [![physverify](https://github.com/rcgiri-physics/lorenz-attractor-simulation/actions/workflows/physverify.yml/badge.svg?branch=main)](https://github.com/rcgiri-physics/lorenz-attractor-simulation/actions/workflows/physverify.yml) |
+| [Double Pendulum](https://github.com/rcgiri-physics/double-pendulum-simulation) | Euler-Lagrange in (θ₁, θ₂); Poincaré sections | Energy drift 7.8×10⁻¹² over 30 s | [![physverify](https://github.com/rcgiri-physics/double-pendulum-simulation/actions/workflows/physverify.yml/badge.svg?branch=main)](https://github.com/rcgiri-physics/double-pendulum-simulation/actions/workflows/physverify.yml) |
+| [Driven LCR Circuit](https://github.com/rcgiri-physics/LCR-Circuit-Modernization) | 2023 MSc dissertation (Fortran 90) rebuilt in vectorised Python | RK4 vs exact solution, 9.9×10⁻⁸; matches legacy Fortran output | [![physverify](https://github.com/rcgiri-physics/LCR-Circuit-Modernization/actions/workflows/physverify.yml/badge.svg?branch=main)](https://github.com/rcgiri-physics/LCR-Circuit-Modernization/actions/workflows/physverify.yml) |
+| [Projectile](https://github.com/rcgiri-physics/projectile-simulation) | Vacuum to linear + quadratic drag; fixed vs adaptive steps | Exact solutions: Euler order 1.00, RK4 order 3.97–4.04 | [![physverify](https://github.com/rcgiri-physics/projectile-simulation/actions/workflows/physverify.yml/badge.svg?branch=main)](https://github.com/rcgiri-physics/projectile-simulation/actions/workflows/physverify.yml) |
 
 For Lorenz and the double pendulum, CI checks the equations of motion with physverify's own RK4; their adaptive solvers are not order-checked (the double pendulum's is checked through its energy benchmark).
-
-## 2026 log
-
-| Month | Work | Status |
-| :--- | :--- | :--- |
-| Jan–Feb | Projectile v1.0 → v2.1: Euler, then RK4 validated against SciPy | Done |
-| Apr | LCR modernisation; chaotic 3-body dynamics | Done |
-| May | Double pendulum; Lorenz attractor | Done |
-| Jun–Sep | [MCQplex](https://mcqplex.com) (NEB exam prep), school routine planner, [llm-free-cascade](https://github.com/rcgiri-physics/llm-free-cascade), [pdf-render-pool](https://github.com/rcgiri-physics/pdf-render-pool), [mongo-job-lock](https://github.com/rcgiri-physics/mongo-job-lock) | Live / released |
-| Oct | [physverify](https://github.com/rcgiri-physics/physverify): verification tool for simulations | Released |
-| Nov | [runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog) v0.1.0: 826 Butcher tableaux with sources and order checks | Released |
 
 ## Applied work and open source
 
 - **[MCQplex](https://mcqplex.com)**: adaptive NEB exam prep for low-end Android and patchy networks, with teacher analytics and practice duels.
 - **Routine & Substitution Planner**: offline-first school timetable with a tiered teacher-substitution engine.
-- **Open curricula** (v0.1, not yet piloted in a classroom): [git-for-schools](https://rcgiri-physics.github.io/git-for-schools/) (offline-first Git, Grades 8–12) · [data-science-nepal](https://rcgiri-physics.github.io/data-science-nepal/) (bilingual, Nepali datasets).
+- **Open curricula** (drafts; current status in each repository): [git-for-schools](https://github.com/rcgiri-physics/git-for-schools) (offline-first Git, Grades 8–12) · [data-science-nepal](https://github.com/rcgiri-physics/data-science-nepal) (bilingual, Nepali datasets).
 - **Utilities**: [llm-free-cascade](https://github.com/rcgiri-physics/llm-free-cascade) (free-tier LLM fallback) · [pdf-render-pool](https://github.com/rcgiri-physics/pdf-render-pool) (Puppeteer HTML→PDF pool) · [mongo-job-lock](https://github.com/rcgiri-physics/mongo-job-lock) (run a clustered cron job once).
+
+## Timeline
+
+| When | Work |
+| :--- | :--- |
+| 2023 | MSc dissertation: driven LCR circuits, Fortran 90 |
+| Jan–May 2026 | Projectile, LCR modernisation, 3-body, double pendulum, Lorenz |
+| Jun–Sep 2026 | MCQplex, routine planner, open-source utilities |
+| Oct 2026 | physverify first released |
+| Nov 2026 | runge-kutta-catalog first released |
