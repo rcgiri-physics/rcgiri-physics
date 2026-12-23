@@ -18,7 +18,7 @@ I model non-linear and chaotic systems with my own integrators, and I check ever
 Checks that a simulation solves the equations it claims, at the order of accuracy it claims, not just that it runs.
 
 - Convergence order, conservation, manufactured solutions and Runge–Kutta coefficients. Runs from Python, the command line, pytest or GitHub Actions; needs only NumPy.
-- Flagged 35 of 37 seeded bugs, with no false alarms (bugs and checks written by the same person, so this shows it works as designed).
+- At v0.12.0, flags all 43 bugs seeded in five small solvers (two only after checks were added for them), with no false alarms. I wrote 37 of the bugs and all the checks, so this mostly shows it works as designed.
 - Used while testing public physics repositories: 74 defects reported to their authors in the first eight batches (to Oct 2026). physverify’s own checks found 14; the rest came from running or reading the code, or from references written for each repository ([breakdown](https://github.com/rcgiri-physics/physverify/blob/main/results/corpus/FINDINGS_BY_METHOD.md)).
 - Works best for ODEs. A PASS means "these checks found nothing", not "proven correct".
 
